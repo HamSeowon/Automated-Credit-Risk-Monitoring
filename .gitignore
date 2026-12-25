@@ -221,3 +221,7 @@ __marimo__/
 data/raw/
 .env
 venv
+
+data/processed/
+models/
+.DS_Store
