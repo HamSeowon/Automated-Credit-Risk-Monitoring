@@ -6,10 +6,11 @@ def make_edges(base, bins=10):
     edges[0], edges[-1] = -np.inf, np.inf
     return edges
 
-def bin_pct(values, edges):
+def bin_pct(values, edges, include_missing=True):
     values = np.asarray(values, dtype=float)
     counts = np.histogram(values[~np.isnan(values)], edges)[0]
-    counts = np.append(counts, np.isnan(values).sum())
+    if include_missing:
+        counts = np.append(counts, np.isnan(values).sum())
     return counts / counts.sum()
 
 def make_categories(base):
