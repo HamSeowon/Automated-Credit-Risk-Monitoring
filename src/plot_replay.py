@@ -34,29 +34,36 @@ def thresholds(ax, levels=((0.1, "watch 0.1"), (0.25, "alert 0.25")), label_x="2
 fig, axes = plt.subplots(4, 1, figsize=(10, 12), sharex=True)
 
 ax = axes[0]
-end_label(ax, df["psi_orig_rate"], "orig_rate", BLUE)
-thresholds(ax, levels=((0.25, "alert 0.25"),), label_x="2019-01-01")
-style(ax, "1. PSI of interest rate: above the alert line every month", "PSI")
+end_label(ax, df["psi_pd"], "PD score", BLUE)
+thresholds(ax)
+ax.set_ylim(0, 0.4)
+style(ax, "1. PSI of PD score (main model alert): stable through COVID", "PSI")
 
 ax = axes[1]
-end_label(ax, df["psi_pd"], "PD score", BLUE)
+end_label(ax, df["psi_rate_spread"], "rate_spread", BLUE)
 end_label(ax, df["psi_loan_purpose"], "loan_purpose", ORANGE, dy=6)
 end_label(ax, df["psi_credit_score"], "credit_score", AQUA)
 thresholds(ax)
-style(ax, "2. PSI of PD score and key features", "PSI")
+style(ax, "2. Feature PSI (diagnostics only, no alert)", "PSI")
 
 ax = axes[2]
 end_label(ax, df["mean_pd"] * 100, "mean PD", BLUE)
-style(ax, "3. Mean PD of new loans: risk of incoming customers fell", "%")
+ax.set_ylim(0, None)
+style(ax, "3. Mean PD of new loans", "%")
 
 ax = axes[3]
 end_label(ax, df["dlq60_rate"] * 100, "60+ day delinquent", BLUE)
 end_label(ax, df["forb_rate"] * 100, "in forbearance", ORANGE)
 style(ax, "4. Existing loans (2015-2018): forbearance and delinquency surge", "% of active loans")
+first_alert = x[df["alert"]].min()
+if pd.notna(first_alert):
+    ax.axvline(first_alert, color=INK, linewidth=1)
+    ax.annotate(f"first alert: {first_alert:%b %Y}", (first_alert, ax.get_ylim()[1] * 0.75),
+                xytext=(-6, 0), textcoords="offset points", ha="right", fontsize=8, color=INK)
 ax.annotate("COVID-19 (Mar 2020)", (covid, ax.get_ylim()[1] * 0.9), xytext=(-6, 0),
             textcoords="offset points", ha="right", fontsize=8, color=MUTED)
 
 fig.tight_layout()
 fig.subplots_adjust(right=0.86)
-fig.savefig("results/replay.png", dpi=150)
-print("Saved results/replay.png")
+fig.savefig("results/replay_v2.png", dpi=150)
+print("Saved results/replay_v2.png")

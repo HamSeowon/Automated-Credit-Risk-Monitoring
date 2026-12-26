@@ -1,8 +1,8 @@
 {
-  "oot_auc": 0.818,
-  "gini": 0.636,
-  "ks": 0.501,
-  "mean_pred_pd": 0.0026,
+  "oot_auc": 0.81,
+  "gini": 0.62,
+  "ks": 0.487,
+  "mean_pred_pd": 0.0069,
   "actual_rate": 0.0047,
   "n_dev": 534785,
   "n_oot": 99399

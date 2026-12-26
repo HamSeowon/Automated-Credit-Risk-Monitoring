@@ -5,7 +5,7 @@ from clean import clean, NUM_COLS, CAT_COLS
 from psi import make_edges, bin_pct, make_categories, cat_pct
 
 X_COLS = NUM_COLS + CAT_COLS
-NUM_PSI = ["credit_score", "orig_dti", "orig_ltv", "orig_rate", "orig_upb", "pd"]
+NUM_PSI = ["credit_score", "orig_dti", "orig_ltv", "rate_spread", "orig_upb", "pd"]
 CAT_PSI = ["loan_purpose", "occupancy", "first_time_homebuyer", "channel", "property_type", "num_borrowers"]
 MONTHS = pd.period_range("2019-01", "2020-12", freq="M").strftime("%Y%m")
 ASSIST_COL = 29
