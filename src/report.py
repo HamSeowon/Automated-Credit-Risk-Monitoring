@@ -37,7 +37,7 @@ def build_facts(row, prev=None):
         "delinquency_60plus": pct(row["dlq60_rate"]),
         "forbearance": pct(row["forb_rate"]),
         "unemployment_prev_month": None if pd.isna(row.get("unrate")) else f"{row['unrate']:.1f}%",
-        "watch_features": [] if pd.isna(row["watch_features"]) else row["watch_features"].split(","),
+        "watch_features": [w for w in str(row["watch_features"]).split(",") if w and w != "nan"],
         "feature_psi": {k[4:]: round(float(v), 3) for k, v in row.items()
                         if k.startswith("psi_") and k != "psi_pd"},
     }
