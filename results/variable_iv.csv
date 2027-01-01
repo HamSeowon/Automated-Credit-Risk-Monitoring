@@ -1,0 +1,20 @@
+variable,in_part2_model,iv,strength
+credit_score,True,1.1820974254472743,very strong
+rate_spread,True,0.6996043795998381,very strong
+orig_dti,True,0.35729679923181284,strong
+orig_ltv,True,0.3544840470306446,strong
+orig_cltv,False,0.3511164580111388,strong
+num_borrowers,True,0.2794682142694554,medium
+channel,True,0.258897582926095,medium
+orig_term,False,0.20342917665402335,medium
+property_state,False,0.1921632327135058,medium
+mi_pct,False,0.0915705324416358,weak
+property_type,True,0.028189123432535282,weak
+harp_indicator,False,0.013830721792521188,useless
+num_units,False,0.013458009534218243,useless
+first_time_homebuyer,True,0.007718558624700053,useless
+occupancy,True,0.007087764828927972,useless
+orig_upb,True,0.004846248444850401,useless
+loan_purpose,True,0.0033078111601348927,useless
+amortization_type,False,0.0,useless
+io_indicator,False,0.0,useless
